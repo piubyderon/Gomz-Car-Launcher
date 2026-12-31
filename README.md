@@ -1,30 +1,26 @@
 # Gomz Car Launcher
 
-Android screen-projection MVP using Android MediaProjection and a local MJPEG web stream.
+Experimental Android Auto projection app using an unofficial legacy projection SDK. The goal is to expose Gomz as a launcher entry in Android Auto and render Gomz's own in-car UI (not an external head-unit browser).
 
-## Requirements
-- Android Studio (JDK 17)
-- Android 8.0+ (API 26+)
-- Phone and head unit/browser on the same reachable local network
+## Current prototype
+- Android Auto projection service declaration (CATEGORY_PROJECTION / CATEGORY_PROJECTION_OEM).
+- Dedicated in-car activity with an embedded WebView UI.
+- Phone companion launcher activity.
+- GitHub Actions debug APK workflow.
 
 ## Build
-Open this project in Android Studio and run the app, or use:
-`gradle assembleDebug`
+Requires JDK 17 and Android SDK platform 35. Run gradle assembleDebug, or use GitHub Actions → latest run → Artifacts.
 
-GitHub Actions builds a debug APK on every push to `main` and on manual workflow dispatch. Download it from **Actions → latest workflow run → Artifacts**.
+## Important technical and safety notes
+- This uses an unofficial, legacy Android Auto projection SDK. It is not a supported public API; Android Auto/Google Play Services updates may prevent discovery or launch.
+- The SDK artifact is fetched from JitPack; the upstream SDK repository states that Google asked its original maintainer to take it down. Review the SDK provenance and licensing before redistribution.
+- This is an experimental prototype, not a verified AutoTube replacement. A successful Gradle build does not prove that Android Auto will list or launch it.
+- Video and browsing are parked/passenger-only. Do not watch or interact with video while driving.
+- DRM services may block playback in embedded WebViews.
+- Do not use the app while driving; stop safely before interacting with the phone or head unit.
 
-## Use
-1. Install and open Gomz Car Launcher on the phone.
-2. Tap **MULAI PROJECTION** and approve Android's screen-capture prompt.
-3. Connect the phone and head unit to the same Wi-Fi/LAN.
-4. Open the displayed `http://PHONE_IP:8080` address in the head-unit browser.
-5. Tap **STOP PROJECTION** or stop it from the persistent notification.
-
-## Important limitations
-- This is a browser-based screen stream, **not a native Android Auto app** and does not inject arbitrary apps into Android Auto.
-- Android Auto does not generally allow arbitrary screen mirroring/apps in its interface.
-- The head unit must have a browser and be able to reach the phone's local IP. Some wireless Android Auto setups isolate devices or route Wi-Fi in a way that prevents this.
-- DRM-protected video (for example some streaming services) may appear black or be blocked by Android.
-- Screen capture requires explicit user consent every session.
-- Use only while safely parked; do not watch video while driving.
-- MVP quality and compatibility vary by phone, Android version, Wi-Fi, and head unit.
+## Testing
+1. Install the debug APK on an Android phone.
+2. Connect to Android Auto and check the launcher customization list.
+3. If Gomz is absent, record Android Auto version, phone Android version, installer used, and logcat output.
+4. Test only while parked. Some Android Auto versions require developer settings or an installer flow; behavior varies and is not guaranteed.
