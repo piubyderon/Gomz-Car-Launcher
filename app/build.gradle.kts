@@ -9,13 +9,14 @@ android {
   applicationId = "com.gomz.carlauncher"
   minSdk = 29
   targetSdk = 34
-  versionCode = 2
-  versionName = "0.2.0"
+  versionCode = 3
+  versionName = "0.3.0"
  }
 }
 dependencies {
  implementation("androidx.core:core-ktx:1.15.0")
  implementation("androidx.webkit:webkit:1.12.1")
- // Experimental, unofficial Android Auto projection SDK. Legacy API; compatibility is not guaranteed.
- implementation("com.github.martoreto:aauto-sdk:v4.7")
+ // Use the maintained public fork whose reserved ID resources are valid AAPT XML.
+ // This remains an unofficial/legacy Android Auto projection API.
+ implementation("com.github.Ronelg:aauto-sdk:master-SNAPSHOT")
 }
